@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1", viewport-fit="cover">
+    <title>LOTS: A complete guide to land lots</title>
+    <meta name="description" content="A complete, simple guide to land lots: what they are, how they are surveyed, what to checkbefore you buy, and the laws behind them.">
+
+    <style>
+        :root {
+            --bg-start: #F3F4F6;
+            --bg-end: #B9BFC6;
+
+            --glass: rgba(255, 255, 255, 0.55);
+            --glass-strong: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.95);
+            --glass-shdaow: 0 14px 40px rgba(20, 40, 60, 0.30), 0 3px 8px rgba(20, 40. 60, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+            --ink: #1C2630;
+            --muted: #4F5D69;
+            --accent: #4C6A3F;
+
+            --font: system-ui, -apple-system, "Segoe Ui", Roboto, sans-serif;
+            
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-insert-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px); 
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit;
+        }
+
+        html {
+            scroll-padding-top: calc(env(safe-area-insert-top, 0px) + 6rem);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            font-family: var(--font);
+            font-size: 1.0625rem;
+            line-height: 1.6;
+            background: linear-gradient(100deg, var(--bg-start), var(--bg-end));
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        p {
+            margin: 0 0 1 1em;
+            max-width: 62ch;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .top,
+        .hero,
+        section,
+        .card {
+            background:  var(--glass);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shdaow);
+        }
+
+        .top {
+            position: sticky;
+            top: 0.75rem;
+            z-index: 10;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem 1.25rem;
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1.25rem;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color:  var(--ink);
+            text-decoration: underline;
+        }
+
+        .hero {
+            margin: 1.5rem 0;
+            padding: 4rem 2.5rem 4.5rem;
+            border-radius: 32px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 7vw, 4.4rem);
+            letter-spacing: -0.02em;
+            max-width: 16ch;
+        }
+
+        .lead {
+            font-size: 1.2rem;
+            color: var(--muted);
+            margin: 1.25rem 0 0;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.75rem;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #FFFFFF;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(20, 40. 60, 0.25);
+        }
+
+        .button:hover {
+            filter: brightness(1.1);
+        }
+
+        .button.ghost {
+            background: var(--glass-strong);
+            color: var(--ink);
+            border: 1px solid var(--glass-border);
+        }
+
+        section {
+            margin-bottom: 1.5rem;
+            padding: 2.5rem 2.5rem 2.25rem;
+            border-radius: 28px;
+        }
+
+        section h2 {
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
+            margin-bottom: 1.25rem;
+        }
+
+        .diagram {
+            display: block;
+            width: 100%;
+            max-width: 38rem;
+            height: auto;
+            margin: 1.75rem 0 0.5rem;
+            background: var(--glass-strong);
+            border: 1px solid var(var(--glass-border));
+            border-radius: 20px;
+        }
+
+        .lot-shape {
+            fill: var(--accent);
+            fill-opacity: 0.14;
+            stroke: var(--accent);
+            stroke-width: 3;
+        }
+
+        .corner {
+            fill: var(--ink);
+        }
+
+        .label {
+            fill: var(--ink);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .side {
+            fill: var(--muted);
+            font-size: 13px;
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+
+        <header class="top">
+            <a class="brand" href="#top">Lots</a>
+            <nav aria-label="Main">
+                <a href="#about">About</a>
+                <a href="#surveys">Surveys</a>
+                <a href="#process">Process</a>
+                <a href="#laws">Laws</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </header>
+
+
+        <main id="top">
+            <div class="hero">
+                <h1>Know your lot.</h1>
+                <p class="lead">
+                    A lot is more than a piece of land. It hasexact corners, an exact size, and a place in the public record. Geodetic Engineers are the ones who measure it.
+                </p>
+                <div class="buttons">
+                    <a class="button" href="#surveys">See the surveys</a>
+                    <a class="button ghost" href="#check">Before you buy</a>
+                </div>
+
+                <section id="about">
+                    <h2>What  is a lot?</h2>
+                    <p>
+                        A lot is a piece of land with its own boundaries, size, and a number. On paper, it's described by corners, distances, and directions.
+                    </p>
+                    <p>
+                        On the ground, those corners are marked with monuments, and a geodetic engineer is the one who measures and marks them.
+                    </p>
+
+                    <svg class="diagram" viewBox="0 0 600 330" role="img" aria-label="sample lot planwith four numbered corners, bearings, distances, and an areaof 660 square meters">
+                        <polygon class="lot-shape" points="150,70 450,50 480,250 120,270"/>
+
+                        <circle class="corner" cx="150" cy="70" r="6"/>
+                        <circle class="corner" cx="450" cy="50" r="6"/>
+                        <circle class="corner" cx="480" cy="250" r="6"/>
+                        <circle class="corner" cx="120" cy="270" r="6"/>
+
+                        <text class="label" x="134" y="62" text-anchor="end">1</text>
+                        <text class="label" x="462" y="44">2</text>
+                        <text class="label" x="492" y="268">3</text>
+                        <text class="label" x="104" y="286" text-anchor="end">4</text>
+
+                        <text class="side" x="300" y="38" text-anchor="middle">1-2: N 86°10′ E, 30.07 m</text>
+
+                        <text class="side" x="496" y="130">
+                            <tspan x="496" dy="0">2-3</tspan>
+                            <tspan x="496" dy="16">S 8°32′ E</tspan>
+                            <tspan x="496" dy="16">20.22 m</tspan>
+                        </text>
+
+                        <text class="side" x="300" y="298" text-anchor="middle">3-4: S 86°49′ W, 36.06 m</text>
+
+                        <text class="side" x="104" y="150" text-anchor="end">
+                            <tspan x="104" dy="0">4-1</tspan>
+                            <tspan x="104" dy="16">N 8°32′ E</tspan>
+                            <tspan x="104" dy="16">20.22 m</tspan>
+                        </text>
+
+                        <text class="label" x="300" y="166" text-anchor="middle">Area: 600 sq m</text>
+
+                        <line class="north" x1="44" y1="110" x2="44" y2="56"/>
+                        <polygon class="corner" points="44,44 37,62 51,62"/>
+                        <text class="label" x="44" y="132" text-anchor="middle">N</text>
+                    </svg>
+                    <p class="note"> A sample lot plan with made-up numbers. Corners are numbered, and each has a bearing and a distance.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <p>HINDI PA TAPOS SIR HEHE</p>
+
+
+
+
+
+
+</body>
+
+
+</html>
