@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lots: a complete guide to land lots</title>
+  <meta name="description" content="A complete, simple guide to land lots: what they are, how they are surveyed, what to check before you buy, and the laws behind them.">
+
+  <style>
+    :root {
+      --bg-start: #F3F4F6;
+      --bg-end: #B9BFC6;
+
+      --glass: rgba(255, 255, 255, 0.55);
+      --glass-strong: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 14px 40px rgba(20, 40, 60, 0.30), 0 3px 8px rgba(20, 40, 60, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      --ink: #1C2630;
+      --muted: #4F5D69;
+      --accent: #4C6A3F;
+
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    html {
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 6rem);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    p {
+      margin: 0 0 1em;
+      max-width: 62ch;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 0 1.25rem 1rem;
+    }
+
+    .top,
+    .hero,
+    section,
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .top {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem 1.25rem;
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .hero {
+      margin: 1.5rem 0;
+      padding: 4rem 2.5rem 4.5rem;
+      border-radius: 32px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      letter-spacing: -0.02em;
+      max-width: 16ch;
+    }
+
+    .lead {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin: 1.25rem 0 0;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(20, 40, 60, 0.25);
+    }
+
+    .button:hover {
+      filter: brightness(1.1);
+    }
+
+    .button.ghost {
+      background: var(--glass-strong);
+      color: var(--ink);
+      border: 1px solid var(--glass-border);
+    }
+
+    section {
+      margin-bottom: 1.5rem;
+      padding: 2.5rem 2.5rem 2.25rem;
+      border-radius: 28px;
+    }
+
+    section h2 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: var(--glass-strong);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 20px rgba(20, 40, 60, 0.22), 0 2px 4px rgba(20, 40, 60, 0.15);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .reasons {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .reason {
+      border-left: 4px solid var(--accent);
+      padding-left: 1.25rem;
+    }
+
+    .reason h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .reason p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 0;
+      display: grid;
+      gap: 1.25rem;
+      counter-reset: step;
+    }
+
+    .steps li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      counter-increment: step;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .steps h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .steps p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .diagram {
+      display: block;
+      width: 100%;
+      max-width: 38rem;
+      height: auto;
+      margin: 1.75rem 0 0.5rem;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+    }
+
+    .lot-shape {
+      fill: var(--accent);
+      fill-opacity: 0.14;
+      stroke: var(--accent);
+      stroke-width: 3;
+    }
+
+    .corner {
+      fill: var(--ink);
+    }
+
+    .north {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 2;
+    }
+
+    .label {
+      fill: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .side {
+      fill: var(--muted);
+      font-size: 13px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    details {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 4px 12px rgba(20, 40, 60, 0.15);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    details p {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 1.5rem 0.5rem 2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .pin {
+      cursor: pointer;
+    }
+
+    .pin-dot {
+      fill: var(--accent);
+      stroke: #FFFFFF;
+      stroke-width: 2;
+    }
+
+    .pin.active .pin-dot {
+      fill: var(--ink);
+    }
+
+    .pin-ring {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse 1.8s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      from {
+        transform: scale(0.6);
+        opacity: 1;
+      }
+
+      to {
+        transform: scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    .tool input,
+    .tool select {
+      font: inherit;
+      color: var(--ink);
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    button.button {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border: 0;
+    }
+
+    .callout {
+      margin-top: 1.25rem;
+      padding: 1.1rem 1.4rem;
+      border-left: 6px solid var(--accent);
+      border-radius: 16px;
+      background: var(--glass-strong);
+      box-shadow: 0 8px 20px rgba(20, 40, 60, 0.22), 0 2px 4px rgba(20, 40, 60, 0.15);
+    }
+
+    .callout h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.3rem;
+      color: var(--accent);
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .callout.pop {
+      animation: fadeIn 0.35s both;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .side-rows {
+      display: grid;
+      gap: 0.6rem;
+      max-width: 46rem;
+    }
+
+    .side-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 0.8rem;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+    }
+
+    .side-num {
+      min-width: 4.2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .side-row select,
+    .side-row input {
+      font: inherit;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 0.45rem 0.5rem;
+    }
+
+    .side-row .deg,
+    .side-row .min {
+      width: 4.5rem;
+    }
+
+    .side-row .dist {
+      width: 6rem;
+    }
+
+    .remove {
+      width: 2rem;
+      height: 2rem;
+      margin-left: auto;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(20, 40, 60, 0.12);
+      color: var(--ink);
+      font: inherit;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .remove:hover {
+      background: #B3261E;
+      color: #FFFFFF;
+    }
+
+    .result {
+      margin: 1rem 0 0;
+      font-weight: 600;
+    }
+
+    .draw-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw 0.5s linear forwards;
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .draw-dot {
+      fill: var(--ink);
+      animation: fadeIn 0.3s both;
+    }
+
+    .plot-fill {
+      fill: var(--accent);
+      fill-opacity: 0.14;
+      animation: fadeIn 0.6s both;
+    }
+
+    .gap-line {
+      stroke: #B3261E;
+      stroke-width: 3;
+      stroke-dasharray: 6 6;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pin-ring,
+      .draw-line,
+      .draw-dot,
+      .plot-fill,
+      .callout.pop {
+        animation: none;
+      }
+
+      .draw-line {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .progress {
+      height: 0.7rem;
+      margin-top: 1.25rem;
+      border-radius: 999px;
+      background: rgba(20, 40, 60, 0.15);
+      overflow: hidden;
+    }
+
+    .bar {
+      width: 0;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+
+    .reason h3 label {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .reason input {
+      width: 1.2rem;
+      height: 1.2rem;
+      accent-color: var(--accent);
+    }
+
+    .tool-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tool input {
+      width: 8rem;
+    }
+
+    .tool ul {
+      margin: 1rem 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .mock-title {
+      margin: 1.5rem 0;
+      padding: 1.25rem 1.5rem;
+      background: #FFFDF5;
+      color: #2B2B2B;
+      border: 2px dashed #9A9A8A;
+      border-radius: 12px;
+      font-family: Georgia, serif;
+    }
+
+    .mock-title p {
+      max-width: none;
+    }
+
+    .mock-title p:last-child {
+      margin-bottom: 0;
+    }
+
+    mark {
+      background: rgba(76, 106, 63, 0.28);
+      color: inherit;
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+    }
+
+    mark b {
+      display: inline-grid;
+      place-items: center;
+      width: 1.3rem;
+      height: 1.3rem;
+      margin-left: 0.3rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font: 700 0.75rem system-ui, sans-serif;
+    }
+
+    @media (max-width: 760px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 2.5rem 1.5rem 3rem;
+      }
+
+      section {
+        padding: 2rem 1.5rem;
+      }
+
+      .top {
+        padding: 0.7rem 1.1rem;
+      }
+
+      nav {
+        gap: 0.25rem 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header class="top">
+      <a class="brand" href="#top">Lots</a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#plot">Try it</a>
+        <a href="#surveys">Surveys</a>
+        <a href="#process">Process</a>
+        <a href="#tools">Tools</a>
+        <a href="#title">Titles</a>
+        <a href="#laws">Laws</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main id="top">
+
+      <div class="hero">
+        <h1>Know your lot.</h1>
+        <p class="lead">
+          A lot is more than a piece of land. It has exact corners, an exact size, and a place in the public
+          record. Geodetic engineers are the ones who measure it.
+        </p>
+        <div class="buttons">
+          <a class="button" href="#surveys">See the surveys</a>
+          <a class="button ghost" href="#check">Before you buy</a>
+        </div>
+      </div>
+
+      <section id="about">
+        <h2>What is a lot?</h2>
+        <p>
+          A lot is a piece of land with its own boundaries, size, and number. On paper, it’s described by corners,
+          distances, and directions.
+        </p>
+        <p>
+          On the ground, those corners are marked with monuments, and a geodetic engineer is the one who measures
+          and marks them.
+        </p>
+
+        <svg class="diagram" viewBox="0 0 600 330" role="img" aria-label="Sample lot plan with four numbered corners, bearings, distances, and an area of 660 square meters">
+          <polygon class="lot-shape" points="150,70 450,50 480,250 120,270"/>
+
+          <circle class="corner" cx="150" cy="70" r="6"/>
+          <circle class="corner" cx="450" cy="50" r="6"/>
+          <circle class="corner" cx="480" cy="250" r="6"/>
+          <circle class="corner" cx="120" cy="270" r="6"/>
+
+          <text class="label" x="134" y="62" text-anchor="end">1</text>
+          <text class="label" x="462" y="44">2</text>
+          <text class="label" x="492" y="268">3</text>
+          <text class="label" x="104" y="286" text-anchor="end">4</text>
+
+          <text class="side" x="300" y="38" text-anchor="middle">1–2: N 86°10′ E, 30.07 m</text>
+
+          <text class="side" x="496" y="130">
+            <tspan x="496" dy="0">2–3</tspan>
+            <tspan x="496" dy="16">S 8°32′ E</tspan>
+            <tspan x="496" dy="16">20.22 m</tspan>
+          </text>
+
+          <text class="side" x="300" y="298" text-anchor="middle">3–4: S 86°49′ W, 36.06 m</text>
+
+          <text class="side" x="104" y="150" text-anchor="end">
+            <tspan x="104" dy="0">4–1</tspan>
+            <tspan x="104" dy="16">N 8°32′ E</tspan>
+            <tspan x="104" dy="16">20.22 m</tspan>
+          </text>
+
+          <text class="label" x="300" y="166" text-anchor="middle">Area: 660 sq m</text>
+
+          <line class="north" x1="44" y1="110" x2="44" y2="56"/>
+          <polygon class="corner" points="44,44 37,62 51,62"/>
+          <text class="label" x="44" y="132" text-anchor="middle">N</text>
+
+          <g class="pin" tabindex="0" role="button" aria-label="Monument" data-note="Monument: a marker at a lot corner, like a concrete post. It is what you look for on the ground.">
+            <circle class="pin-ring" cx="150" cy="70" r="14"/>
+            <circle class="pin-dot" cx="150" cy="70" r="6"/>
+          </g>
+          <g class="pin" tabindex="0" role="button" aria-label="Bearing and distance" data-note="Bearing and distance: each side is described by its direction, like N 86°10′ E, and its length in meters.">
+            <circle class="pin-ring" cx="190" cy="32" r="14"/>
+            <circle class="pin-dot" cx="190" cy="32" r="6"/>
+          </g>
+          <g class="pin" tabindex="0" role="button" aria-label="Area" data-note="Area: the total size of the lot, worked out from its corners and sides.">
+            <circle class="pin-ring" cx="300" cy="192" r="14"/>
+            <circle class="pin-dot" cx="300" cy="192" r="6"/>
+          </g>
+          <g class="pin" tabindex="0" role="button" aria-label="North arrow" data-note="North arrow: shows which way is north, so every bearing can be read correctly.">
+            <circle class="pin-ring" cx="44" cy="88" r="14"/>
+            <circle class="pin-dot" cx="44" cy="88" r="6"/>
+          </g>
+        </svg>
+        <p class="note">A sample lot plan with made-up numbers. Corners are numbered, and each side has a bearing and a distance.</p>
+        <div class="callout" id="pinCallout" aria-live="polite">
+          <h3 id="pinTitle">Tap a pulsing pin</h3>
+          <p id="pinNote">Each pin marks a part of the lot plan. Tap one to see what it means in plain English.</p>
+        </div>
+      </section>
+
+      <section id="plot">
+        <h2>Plot your own lot</h2>
+        <p>
+          Every side of a lot is a direction and a distance. Fill in the boxes for each side, then press Draw my
+          lot. For example, N 45°30′ E, 20 m means: face north, turn 45°30′ toward east, and measure 20 meters.
+        </p>
+        <p class="hint">Direction: start from N (north) or S (south), then turn toward E (east) or W (west). Minutes can stay empty.</p>
+        <div class="side-rows" id="sideRows"></div>
+        <div class="buttons">
+          <button class="button ghost" id="addButton">Add a side</button>
+          <button class="button" id="drawButton">Draw my lot</button>
+          <button class="button ghost" id="resetButton">Reset sample</button>
+        </div>
+        <svg class="diagram" id="plotSvg" viewBox="0 0 600 360" role="img" aria-label="Your lot, drawn from the sides you typed"></svg>
+        <p class="result" id="plotResult" aria-live="polite"></p>
+      </section>
+
+      <section id="terms">
+        <h2>Words you’ll see on a lot plan</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Monument</h3>
+            <p>A marker at a lot corner, such as a concrete post.</p>
+          </div>
+          <div class="card">
+            <h3>Bearing</h3>
+            <p>The direction of a line, measured from north or south toward east or west, like N 45°30′ E.</p>
+          </div>
+          <div class="card">
+            <h3>Distance</h3>
+            <p>How long a side of the lot is, usually in meters.</p>
+          </div>
+          <div class="card">
+            <h3>Area</h3>
+            <p>The total size of the lot, usually in square meters.</p>
+          </div>
+          <div class="card">
+            <h3>Technical description</h3>
+            <p>A written description of a lot’s boundaries using bearings and distances.</p>
+          </div>
+          <div class="card">
+            <h3>Tie point</h3>
+            <p>A known, fixed reference point that a survey is tied to, so the lot’s position can be found again.</p>
+          </div>
+          <div class="card">
+            <h3>Lot plan</h3>
+            <p>A drawing of the lot showing its corners, boundaries, bearings, distances, and area.</p>
+          </div>
+          <div class="card">
+            <h3>Title</h3>
+            <p>The legal document that shows who owns a lot.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="surveys">
+        <h2>Common lot surveys</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Relocation survey</h3>
+            <p>We find and re-mark the corners of a lot that already exists, usually when the old markers are missing.</p>
+          </div>
+          <div class="card">
+            <h3>Subdivision survey</h3>
+            <p>We divide one big lot into smaller lots, each with its own boundaries.</p>
+          </div>
+          <div class="card">
+            <h3>Consolidation survey</h3>
+            <p>We combine two or more neighboring lots into one.</p>
+          </div>
+          <div class="card">
+            <h3>Survey for titling</h3>
+            <p>We measure a lot so it can be registered and given a title.</p>
+          </div>
+          <div class="card">
+            <h3>Topographic survey</h3>
+            <p>We measure the shape and features of a lot, like slopes, trees, and buildings.</p>
+          </div>
+          <div class="card">
+            <h3>Construction layout</h3>
+            <p>We mark on the ground where a building’s corners and lines should go.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="process">
+        <h2>How a lot survey works</h2>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>Tell us what you need</h3>
+              <p>You explain the job to the geodetic engineer: a relocation, a subdivision, or something else.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>We check the records</h3>
+              <p>The engineer looks at the title, old survey plans, and other records for the lot.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>We measure on the ground</h3>
+              <p>The team measures the lot, then finds or sets the corner markers.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>We compute and draw</h3>
+              <p>The measurements are computed, and the lot plan and technical description are prepared.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>The plan is approved</h3>
+              <p>The proper government office, such as the DENR, checks and approves the plan before it’s released.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="check">
+        <h2>Before you buy or build</h2>
+        <div class="progress"><div class="bar" id="bar"></div></div>
+        <p class="note" id="progressText" aria-live="polite"></p>
+        <div class="reasons">
+          <div class="reason">
+            <h3><label><input type="checkbox" class="check"> Check the title</label></h3>
+            <p>Make sure the lot’s title is real and matches the lot you’re looking at.</p>
+          </div>
+          <div class="reason">
+            <h3><label><input type="checkbox" class="check"> Check the boundaries on the ground</label></h3>
+            <p>See if the corner markers are in place and match the lot plan.</p>
+          </div>
+          <div class="reason">
+            <h3><label><input type="checkbox" class="check"> Ask for the lot plan</label></h3>
+            <p>The plan shows the corners, bearings, distances, and area, so you can compare them with the land.</p>
+          </div>
+          <div class="reason">
+            <h3><label><input type="checkbox" class="check"> Ask a licensed geodetic engineer</label></h3>
+            <p>Land surveys should be done by a licensed geodetic engineer, so ask to see their license.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools">
+        <h2>Handy tools</h2>
+        <div class="cards">
+          <div class="card tool">
+            <h3>Area converter</h3>
+            <p>Old titles and rural land may use hectares, square feet, or varas. Type an area to see it in other units.</p>
+            <div class="tool-row">
+              <input id="areaValue" type="number" min="0" step="any" value="1" aria-label="Area">
+              <select id="areaUnit" aria-label="Unit">
+                <option value="sqm">square meters</option>
+                <option value="ha">hectares</option>
+                <option value="sqft">square feet</option>
+                <option value="vara">square varas</option>
+              </select>
+            </div>
+            <p class="result" id="areaOut" aria-live="polite"></p>
+          </div>
+          <div class="card tool">
+            <h3>Documents to prepare</h3>
+            <p>Pick the survey you need to see what to bring.</p>
+            <select id="surveyType" aria-label="Survey type">
+              <option value="relocation">Relocation survey</option>
+              <option value="subdivision">Subdivision survey</option>
+              <option value="consolidation">Consolidation survey</option>
+              <option value="titling">Survey for titling</option>
+            </select>
+            <ul id="docList"></ul>
+            <p class="note">A general list only. Your geodetic engineer and the local offices will confirm what they need, and fees vary, so ask for a quote first.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="title">
+        <h2>How to read a title</h2>
+        <p>A title looks complicated, but you only need to find a few things. This is a mock title with made-up details.</p>
+        <div class="mock-title" role="group" aria-label="Mock transfer certificate of title">
+          <p>Transfer Certificate of Title No. <mark>T-12345<b>1</b></mark></p>
+          <p>Owner: Juan Dela Cruz</p>
+          <p>
+            A parcel of land, <mark>Lot 5, Psd-09-012345<b>2</b></mark>, in the Barangay of Sample.
+            <mark>Beginning at point 1; thence N 86°10′ E, 30.07 m to point 2<b>3</b></mark>, and so on,
+            containing an area of <mark>six hundred sixty (660) square meters<b>4</b></mark>.
+          </p>
+          <p>Back of the title: <mark>Entry No. 456, Mortgage in favor of Sample Bank<b>5</b></mark></p>
+        </div>
+        <div class="reasons">
+          <div class="reason">
+            <h3>1. Title number</h3>
+            <p>The title’s own number. You’ll quote it when you ask the Registry of Deeds for a copy.</p>
+          </div>
+          <div class="reason">
+            <h3>2. Lot number and survey number</h3>
+            <p>Shows which lot it is and which approved survey plan it follows. The survey number often starts with letters like Psd.</p>
+          </div>
+          <div class="reason">
+            <h3>3. Technical description</h3>
+            <p>The bearings and distances that outline the lot. A geodetic engineer uses them to find your corners.</p>
+          </div>
+          <div class="reason">
+            <h3>4. Area</h3>
+            <p>The size of the lot in square meters, as registered.</p>
+          </div>
+          <div class="reason">
+            <h3>5. Encumbrances</h3>
+            <p>Notes such as a mortgage or a claim on the property, usually on the back or later pages of the title. Always read these before you buy.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="disputes">
+        <h2>Common disputes and red flags</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Overlapping titles</h3>
+            <p>Two titles cover some of the same land. A geodetic engineer plots both technical descriptions on one plan to see exactly where they overlap.</p>
+          </div>
+          <div class="card">
+            <h3>Encroachment</h3>
+            <p>A wall, fence, or house crosses the boundary line. A relocation survey finds the true line, so everyone can see where it falls.</p>
+          </div>
+          <div class="card">
+            <h3>Right of way (easement)</h3>
+            <p>A strip of land that others may use, like a path to a road or a utility line. It should be noted in the title or plan, and a survey shows where it runs.</p>
+          </div>
+          <div class="card">
+            <h3>Red flags when buying</h3>
+            <p>A price that’s too good to be true, a seller who can’t show the title, corners that can’t be found, or a title that doesn’t match the lot.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="laws">
+        <h2>Laws behind lots</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>PD 1529: Property Registration Decree</h3>
+            <p>The main law on registering land titles in the Philippines.</p>
+          </div>
+          <div class="card">
+            <h3>CA 141: Public Land Act</h3>
+            <p>Covers how public lands are classified, given out, and acquired, such as through free patents.</p>
+          </div>
+          <div class="card">
+            <h3>RA 8560: Philippine Geodetic Engineering Act of 1998</h3>
+            <p>Regulates the practice of Geodetic Engineering, including licensing and penalties.</p>
+          </div>
+          <div class="card">
+            <h3>RA 11573</h3>
+            <p>Simplified how imperfect land titles are confirmed. Signed on July 16, 2021, it amended the Public Land Act and PD 1529.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Common questions</h2>
+        <details>
+          <summary>What’s the difference between a lot and a title?</summary>
+          <p>A lot is the physical piece of land. A title is the legal document that shows who owns it.</p>
+        </details>
+        <details>
+          <summary>Why would I need a relocation survey?</summary>
+          <p>If the corner markers are missing, or you’re not sure where your lot ends, a relocation survey finds and re-marks them.</p>
+        </details>
+        <details>
+          <summary>Who can do a lot survey?</summary>
+          <p>A licensed geodetic engineer. The practice of the profession is regulated by RA 8560.</p>
+        </details>
+        <details>
+          <summary>What units are used?</summary>
+          <p>Distances are in meters, and areas are in square meters.</p>
+        </details>
+        <details>
+          <summary>How long does a survey take?</summary>
+          <p>It depends on the size of the lot, the terrain, and the approval process, so ask your geodetic engineer for an estimate.</p>
+        </details>
+      </section>
+
+    </main>
+
+    <footer>
+      Made by a Geodetic Engineering student, for anyone curious about land and lots.
+      A simple guide for learning, not legal advice.
+    </footer>
+
+  </div>
+  <script>
+    const pins = document.querySelectorAll(".pin");
+    const pinNote = document.getElementById("pinNote");
+    const pinTitle = document.getElementById("pinTitle");
+    const pinCallout = document.getElementById("pinCallout");
+
+    function showPin(pin) {
+      for (let i = 0; i < pins.length; i++) {
+        pins[i].classList.remove("active");
+      }
+      pin.classList.add("active");
+
+      const parts = pin.dataset.note.split(": ");
+      pinTitle.textContent = parts[0];
+      pinNote.textContent = parts.slice(1).join(": ");
+
+      pinCallout.classList.remove("pop");
+      void pinCallout.offsetWidth;
+      pinCallout.classList.add("pop");
+    }
+
+    for (let i = 0; i < pins.length; i++) {
+      pins[i].addEventListener("click", function () {
+        showPin(pins[i]);
+      });
+      pins[i].addEventListener("mouseenter", function () {
+        showPin(pins[i]);
+      });
+      pins[i].addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          showPin(pins[i]);
+        }
+      });
+    }
+
+    const sideRows = document.getElementById("sideRows");
+    const plotSvg = document.getElementById("plotSvg");
+    const plotResult = document.getElementById("plotResult");
+    const sampleSides = [
+      { ns: "N", deg: 86, min: 10, ew: "E", dist: 30.07 },
+      { ns: "S", deg: 8, min: 32, ew: "E", dist: 20.22 },
+      { ns: "S", deg: 86, min: 49, ew: "W", dist: 36.06 },
+      { ns: "N", deg: 8, min: 32, ew: "E", dist: 20.22 }
+    ];
+
+    function numberRows() {
+      for (let i = 0; i < sideRows.children.length; i++) {
+        sideRows.children[i].querySelector(".side-num").textContent = "Side " + (i + 1);
+      }
+    }
+
+    function addRow(side) {
+      const row = document.createElement("div");
+      row.className = "side-row";
+      row.innerHTML =
+        '<span class="side-num"></span>' +
+        '<select class="ns" aria-label="North or south"><option>N</option><option>S</option></select>' +
+        '<input class="deg" type="number" min="0" max="90" step="any" placeholder="deg" aria-label="Degrees"><span>°</span>' +
+        '<input class="min" type="number" min="0" max="59" step="any" placeholder="min" aria-label="Minutes"><span>′</span>' +
+        '<select class="ew" aria-label="East or west"><option>E</option><option>W</option></select>' +
+        '<input class="dist" type="number" min="0" step="any" placeholder="meters" aria-label="Distance in meters"><span>m</span>' +
+        '<button class="remove" type="button" aria-label="Remove this side">×</button>';
+
+      row.querySelector(".ns").value = side.ns;
+      row.querySelector(".deg").value = side.deg;
+      row.querySelector(".min").value = side.min;
+      row.querySelector(".ew").value = side.ew;
+      row.querySelector(".dist").value = side.dist;
+
+      row.querySelector(".remove").addEventListener("click", function () {
+        if (sideRows.children.length > 3) {
+          sideRows.removeChild(row);
+          numberRows();
+        } else {
+          plotResult.textContent = "A lot needs at least 3 sides.";
+        }
+      });
+
+      sideRows.appendChild(row);
+      numberRows();
+    }
+
+    function readRow(row) {
+      const deg = row.querySelector(".deg").value;
+      const min = row.querySelector(".min").value || "0";
+      const dist = row.querySelector(".dist").value;
+      if (deg === "" || dist === "") {
+        return null;
+      }
+
+      const angle = Number(deg) + Number(min) / 60;
+      if (angle > 90 || Number(min) >= 60 || Number(dist) <= 0) {
+        return null;
+      }
+
+      const northSouth = row.querySelector(".ns").value;
+      const eastWest = row.querySelector(".ew").value;
+      let azimuth = 360 - angle;
+      if (northSouth === "N" && eastWest === "E") {
+        azimuth = angle;
+      } else if (northSouth === "S" && eastWest === "E") {
+        azimuth = 180 - angle;
+      } else if (northSouth === "S" && eastWest === "W") {
+        azimuth = 180 + angle;
+      }
+
+      const distance = Number(dist);
+      const radians = azimuth * Math.PI / 180;
+      return {
+        east: distance * Math.sin(radians),
+        north: distance * Math.cos(radians),
+        distance: distance
+      };
+    }
+
+    function drawLot() {
+      const sides = [];
+      for (let i = 0; i < sideRows.children.length; i++) {
+        const side = readRow(sideRows.children[i]);
+        if (side === null) {
+          plotResult.textContent = "Side " + (i + 1) + " is missing something. Fill in the direction, degrees, and distance. Minutes can stay empty.";
+          return;
+        }
+        sides.push(side);
+      }
+
+      if (sides.length < 3) {
+        plotResult.textContent = "Add at least 3 sides to make a lot.";
+        return;
+      }
+
+      const points = [{ east: 0, north: 0 }];
+      let perimeter = 0;
+      for (let i = 0; i < sides.length; i++) {
+        const last = points[points.length - 1];
+        points.push({ east: last.east + sides[i].east, north: last.north + sides[i].north });
+        perimeter = perimeter + sides[i].distance;
+      }
+
+      const end = points[points.length - 1];
+      const misclosure = Math.sqrt(end.east * end.east + end.north * end.north);
+
+      let twiceArea = 0;
+      let minEast = points[0].east;
+      let maxEast = points[0].east;
+      let minNorth = points[0].north;
+      let maxNorth = points[0].north;
+      for (let i = 0; i < points.length; i++) {
+        const next = points[(i + 1) % points.length];
+        twiceArea = twiceArea + points[i].east * next.north - next.east * points[i].north;
+        minEast = Math.min(minEast, points[i].east);
+        maxEast = Math.max(maxEast, points[i].east);
+        minNorth = Math.min(minNorth, points[i].north);
+        maxNorth = Math.max(maxNorth, points[i].north);
+      }
+      const area = Math.abs(twiceArea) / 2;
+
+      const width = Math.max(maxEast - minEast, 1);
+      const height = Math.max(maxNorth - minNorth, 1);
+      const scale = Math.min(460 / width, 250 / height);
+      const left = 70 + (460 - width * scale) / 2;
+      const top = 55 + (250 - height * scale) / 2;
+
+      const xs = [];
+      const ys = [];
+      for (let i = 0; i < points.length; i++) {
+        xs.push((left + (points[i].east - minEast) * scale).toFixed(1));
+        ys.push((top + (maxNorth - points[i].north) * scale).toFixed(1));
+      }
+
+      let drawing = "";
+      let polygon = "";
+      for (let i = 0; i < points.length; i++) {
+        polygon = polygon + xs[i] + "," + ys[i] + " ";
+      }
+      drawing = drawing + '<polygon class="plot-fill" points="' + polygon + '" style="animation-delay:' + (sides.length * 0.5) + 's"/>';
+
+      for (let i = 0; i < sides.length; i++) {
+        drawing = drawing + '<path class="draw-line" pathLength="1" d="M' + xs[i] + " " + ys[i] + " L" + xs[i + 1] + " " + ys[i + 1] + '" style="animation-delay:' + (i * 0.5) + 's"/>';
+      }
+
+      const closed = misclosure <= 0.1;
+      if (!closed) {
+        drawing = drawing + '<line class="gap-line" x1="' + xs[sides.length] + '" y1="' + ys[sides.length] + '" x2="' + xs[0] + '" y2="' + ys[0] + '"/>';
+      }
+
+      for (let i = 0; i < sides.length; i++) {
+        drawing = drawing + '<circle class="draw-dot" cx="' + xs[i] + '" cy="' + ys[i] + '" r="6" style="animation-delay:' + (i * 0.5) + 's"/>';
+        drawing = drawing + '<text class="label" x="' + (Number(xs[i]) + 10) + '" y="' + (Number(ys[i]) - 10) + '">' + (i + 1) + "</text>";
+      }
+
+      drawing = drawing + '<line class="north" x1="565" y1="75" x2="565" y2="35"/><polygon class="corner" points="565,25 559,40 571,40"/><text class="label" x="565" y="95" text-anchor="middle">N</text>';
+      plotSvg.innerHTML = drawing;
+
+      let message = sides.length + " sides. Perimeter " + perimeter.toFixed(2) + " m. Area " + area.toFixed(2) + " sq m. ";
+      if (closed) {
+        message = message + "The lot closes (misclosure " + misclosure.toFixed(2) + " m).";
+      } else {
+        message = message + "The last side ends " + misclosure.toFixed(2) + " m from the start, so the lot doesn’t close. Check your numbers.";
+      }
+      plotResult.textContent = message;
+    }
+
+    function loadSample() {
+      sideRows.innerHTML = "";
+      for (let i = 0; i < sampleSides.length; i++) {
+        addRow(sampleSides[i]);
+      }
+    }
+
+    document.getElementById("drawButton").addEventListener("click", drawLot);
+    document.getElementById("addButton").addEventListener("click", function () {
+      addRow({ ns: "N", deg: "", min: "", ew: "E", dist: "" });
+    });
+    document.getElementById("resetButton").addEventListener("click", function () {
+      loadSample();
+      drawLot();
+    });
+
+    loadSample();
+    drawLot();
+
+    const checks = document.querySelectorAll(".check");
+    const bar = document.getElementById("bar");
+    const progressText = document.getElementById("progressText");
+
+    function updateProgress() {
+      let done = 0;
+      for (let i = 0; i < checks.length; i++) {
+        if (checks[i].checked) {
+          done = done + 1;
+        }
+      }
+      bar.style.width = (done / checks.length * 100) + "%";
+      progressText.textContent = done + " of " + checks.length + " done";
+    }
+
+    for (let i = 0; i < checks.length; i++) {
+      checks[i].addEventListener("change", updateProgress);
+    }
+    updateProgress();
+
+    const areaValue = document.getElementById("areaValue");
+    const areaUnit = document.getElementById("areaUnit");
+    const areaOut = document.getElementById("areaOut");
+    const squareMetersPer = { sqm: 1, ha: 10000, sqft: 0.09290304, vara: 0.698737 };
+
+    function format(number) {
+      return number.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    }
+
+    function convertArea() {
+      const sqm = Number(areaValue.value) * squareMetersPer[areaUnit.value];
+      if (!(sqm >= 0)) {
+        areaOut.textContent = "Enter a number.";
+        return;
+      }
+      areaOut.textContent = format(sqm) + " sq m = " + format(sqm / 10000) + " ha = " + format(sqm / 0.09290304) + " sq ft = " + format(sqm / 0.698737) + " sq varas";
+    }
+
+    areaValue.addEventListener("input", convertArea);
+    areaUnit.addEventListener("change", convertArea);
+    convertArea();
+
+    const idLine = "Valid ID, and an authorization letter if someone else signs for you";
+    const documents = {
+      relocation: ["Certified true copy of the title", "Tax declaration and the latest tax receipt", "Your lot plan or old survey plan, if you have one", "Vicinity map or directions to the lot", idLine],
+      subdivision: ["Certified true copy of the title", "Tax declaration and tax clearance", "A sketch of how you want the lot divided", "Vicinity map or directions to the lot", idLine],
+      consolidation: ["Certified true copy of the title of each lot", "Tax declaration and tax clearance for each lot", "A list of the lots to combine (they should be neighboring and under the same owner)", "Vicinity map or directions to the lots", idLine],
+      titling: ["Tax declaration and tax receipts", "Papers showing how you got the land, like a deed of sale or donation", "Certification from the DENR that the land is alienable and disposable", "Vicinity map or directions to the lot", idLine]
+    };
+
+    const surveyType = document.getElementById("surveyType");
+    const docList = document.getElementById("docList");
+
+    function showDocuments() {
+      const items = documents[surveyType.value];
+      docList.innerHTML = "";
+      for (let i = 0; i < items.length; i++) {
+        const item = document.createElement("li");
+        item.textContent = items[i];
+        docList.appendChild(item);
+      }
+    }
+
+    surveyType.addEventListener("change", showDocuments);
+    showDocuments();
+  </script>
+</body>
+</html>
